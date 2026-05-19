@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kim Researcher — Web Resume</title>
+  <meta name="description" content="Researcher specializing in Computational Chemistry and AI-driven Molecular Discovery." />
+
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            accent: '#4F46E5',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* Scroll animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-100 font-sans transition-colors duration-300">
+
+  <!-- ───────────────────────── NAVBAR ───────────────────────── -->
+  <nav class="fixed top-0 inset-x-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur border-b border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 flex items-center justify-between h-16">
+      <a href="#hero" class="text-lg font-bold tracking-tight text-indigo-600 dark:text-indigo-400">KR.</a>
+
+      <!-- Desktop menu -->
+      <ul class="hidden md:flex gap-8 text-sm font-medium text-gray-600 dark:text-gray-300">
+        <li><a href="#about"       class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">About</a></li>
+        <li><a href="#research"    class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Research</a></li>
+        <li><a href="#education"   class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Education</a></li>
+        <li><a href="#publications" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Publications</a></li>
+        <li><a href="#skills"      class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Skills</a></li>
+        <li><a href="#contact"     class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <!-- Dark mode toggle -->
+        <button id="themeToggle" aria-label="Toggle dark mode"
+          class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+          <i id="themeIcon" class="fa-solid fa-moon text-gray-500 dark:text-gray-300"></i>
+        </button>
+
+        <!-- Mobile menu button -->
+        <button id="menuBtn" aria-label="Open menu"
+          class="md:hidden p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+          <i class="fa-solid fa-bars text-gray-500 dark:text-gray-300"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
+      <ul class="flex flex-col px-6 py-4 gap-4 text-sm font-medium text-gray-600 dark:text-gray-300">
+        <li><a href="#about"        class="mobile-link">About</a></li>
+        <li><a href="#research"     class="mobile-link">Research</a></li>
+        <li><a href="#education"    class="mobile-link">Education</a></li>
+        <li><a href="#publications" class="mobile-link">Publications</a></li>
+        <li><a href="#skills"       class="mobile-link">Skills</a></li>
+        <li><a href="#contact"      class="mobile-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ───────────────────────── HERO ───────────────────────── -->
+  <section id="hero" class="min-h-screen flex items-center pt-16">
+    <div class="max-w-5xl mx-auto px-6 py-24 flex flex-col md:flex-row items-center gap-12">
+
+      <!-- Profile image -->
+      <div class="shrink-0">
+        <div class="w-44 h-44 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-white text-6xl shadow-xl">
+          <i class="fa-solid fa-user-graduate"></i>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="text-center md:text-left">
+        <p class="text-sm font-semibold tracking-widest uppercase text-indigo-500 mb-2">Researcher</p>
+        <h1 class="text-5xl font-bold text-gray-900 dark:text-white mb-3">Kim Researcher</h1>
+        <p class="text-xl text-gray-500 dark:text-gray-400 mb-6">
+          Ph.D. Candidate · Computational Chemistry &amp; AI<br />
+          <span class="text-base">OO University, Department of Chemistry</span>
+        </p>
+        <div class="flex flex-wrap justify-center md:justify-start gap-3">
+          <a href="#contact"
+            class="px-6 py-2.5 bg-indigo-600 text-white rounded-full text-sm font-medium hover:bg-indigo-700 transition shadow">
+            Contact Me
+          </a>
+          <a href="#publications"
+            class="px-6 py-2.5 border border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-400 rounded-full text-sm font-medium hover:bg-indigo-50 dark:hover:bg-indigo-950 transition">
+            View Publications
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── ABOUT ───────────────────────── -->
+  <section id="about" class="py-20 bg-white dark:bg-gray-900">
+    <div class="max-w-3xl mx-auto px-6 fade-up">
+      <h2 class="section-title">About</h2>
+      <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-lg">
+        I am a researcher specializing in <strong>computational chemistry</strong> and <strong>machine learning</strong>.
+        My work focuses on applying AI-driven methods to accelerate molecular discovery and materials design.
+        I am passionate about bridging the gap between data science and experimental chemistry to solve
+        real-world scientific problems.
+      </p>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── RESEARCH INTERESTS ───────────────────────── -->
+  <section id="research" class="py-20">
+    <div class="max-w-3xl mx-auto px-6 fade-up">
+      <h2 class="section-title">Research Interests</h2>
+      <div class="flex flex-wrap gap-3">
+        <span class="tag">Computational Chemistry</span>
+        <span class="tag">Machine Learning for Science</span>
+        <span class="tag">Molecular Simulation</span>
+        <span class="tag">Drug Discovery</span>
+        <span class="tag">Materials Informatics</span>
+        <span class="tag">Graph Neural Networks</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── EDUCATION ───────────────────────── -->
+  <section id="education" class="py-20 bg-white dark:bg-gray-900">
+    <div class="max-w-3xl mx-auto px-6 fade-up">
+      <h2 class="section-title">Education</h2>
+      <ol class="relative border-l-2 border-indigo-200 dark:border-indigo-800 space-y-10 pl-8">
+
+        <li class="relative">
+          <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-indigo-600 border-4 border-white dark:border-gray-900"></span>
+          <p class="text-xs font-semibold uppercase tracking-widest text-indigo-500 mb-1">2023 — Present</p>
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Ph.D. in Chemistry (AI Track)</h3>
+          <p class="text-gray-500 dark:text-gray-400">OO University · Advisor: Prof. Hong Gil-dong</p>
+          <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+            Research on deep learning models for molecular property prediction and de novo drug design.
+          </p>
+        </li>
+
+        <li class="relative">
+          <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-indigo-300 border-4 border-white dark:border-gray-900"></span>
+          <p class="text-xs font-semibold uppercase tracking-widest text-indigo-500 mb-1">2019 — 2023</p>
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white">B.S. in Chemistry</h3>
+          <p class="text-gray-500 dark:text-gray-400">OO University · GPA 4.2 / 4.5</p>
+          <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+            Graduated with honors. Undergraduate thesis on quantum chemical calculations of reaction pathways.
+          </p>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── PUBLICATIONS ───────────────────────── -->
+  <section id="publications" class="py-20">
+    <div class="max-w-3xl mx-auto px-6 fade-up">
+      <h2 class="section-title">Publications</h2>
+      <div class="space-y-5">
+
+        <div class="pub-card">
+          <p class="text-xs font-semibold uppercase tracking-widest text-indigo-500 mb-1">Journal · 2024</p>
+          <h3 class="font-semibold text-gray-900 dark:text-white">
+            Graph Neural Network-Based Molecular Property Prediction with Uncertainty Quantification
+          </h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+            <strong>K. Researcher</strong>, J. Author, S. Collaborator · <em>Journal of Chemical Information and Modeling</em>
+          </p>
+          <a href="#" class="inline-flex items-center gap-1 mt-2 text-xs text-indigo-500 hover:underline">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> View Paper
+          </a>
+        </div>
+
+        <div class="pub-card">
+          <p class="text-xs font-semibold uppercase tracking-widest text-indigo-500 mb-1">Conference · 2023</p>
+          <h3 class="font-semibold text-gray-900 dark:text-white">
+            Accelerating Drug Discovery with Generative Models: A Multi-Objective Optimization Approach
+          </h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+            <strong>K. Researcher</strong>, M. Coauthor · <em>NeurIPS Workshop on AI for Science</em>
+          </p>
+          <a href="#" class="inline-flex items-center gap-1 mt-2 text-xs text-indigo-500 hover:underline">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> View Paper
+          </a>
+        </div>
+
+        <div class="pub-card">
+          <p class="text-xs font-semibold uppercase tracking-widest text-indigo-500 mb-1">Preprint · 2022</p>
+          <h3 class="font-semibold text-gray-900 dark:text-white">
+            Density Functional Theory Benchmarking for Reaction Barrier Estimation in Organic Synthesis
+          </h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+            A. Senior, <strong>K. Researcher</strong> · <em>arXiv:2212.XXXXX</em>
+          </p>
+          <a href="#" class="inline-flex items-center gap-1 mt-2 text-xs text-indigo-500 hover:underline">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> View Paper
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── SKILLS ───────────────────────── -->
+  <section id="skills" class="py-20 bg-white dark:bg-gray-900">
+    <div class="max-w-3xl mx-auto px-6 fade-up">
+      <h2 class="section-title">Skills</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-widest text-gray-400 mb-3">Programming</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge">Python</span>
+            <span class="skill-badge">JavaScript</span>
+            <span class="skill-badge">HTML / CSS</span>
+            <span class="skill-badge">MATLAB</span>
+            <span class="skill-badge">Bash</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-widest text-gray-400 mb-3">Tools &amp; Frameworks</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge">PyTorch</span>
+            <span class="skill-badge">RDKit</span>
+            <span class="skill-badge">Gaussian</span>
+            <span class="skill-badge">Jupyter</span>
+            <span class="skill-badge">Git</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-widest text-gray-400 mb-3">Languages</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge">한국어 (Native)</span>
+            <span class="skill-badge">English (Professional)</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── CONTACT ───────────────────────── -->
+  <section id="contact" class="py-20">
+    <div class="max-w-3xl mx-auto px-6 text-center fade-up">
+      <h2 class="section-title text-center">Contact</h2>
+      <p class="text-gray-500 dark:text-gray-400 mb-10">
+        Feel free to reach out for collaboration, questions, or just to say hello.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+
+        <a href="mailto:researcher@example.com"
+          class="contact-btn">
+          <i class="fa-solid fa-envelope"></i> researcher@example.com
+        </a>
+
+        <a href="https://github.com/username" target="_blank" rel="noopener"
+          class="contact-btn">
+          <i class="fa-brands fa-github"></i> GitHub
+        </a>
+
+        <a href="https://scholar.google.com" target="_blank" rel="noopener"
+          class="contact-btn">
+          <i class="fa-solid fa-graduation-cap"></i> Google Scholar
+        </a>
+
+        <a href="https://linkedin.com/in/username" target="_blank" rel="noopener"
+          class="contact-btn">
+          <i class="fa-brands fa-linkedin"></i> LinkedIn
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── FOOTER ───────────────────────── -->
+  <footer class="py-8 bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 text-center text-sm text-gray-400">
+    © 2024 Kim Researcher. Built with HTML, TailwindCSS &amp; JavaScript.
+  </footer>
+
+  <!-- ───────────────────────── SHARED STYLES (via Tailwind @apply workaround) ───────────────────────── -->
+  <style>
+    .section-title {
+      @apply text-3xl font-bold text-gray-900 dark:text-white mb-8;
+    }
+    .tag {
+      @apply px-4 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-sm font-medium border border-indigo-100 dark:border-indigo-800;
+    }
+    .skill-badge {
+      @apply px-3 py-1 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm font-medium;
+    }
+    .pub-card {
+      @apply p-5 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:shadow-md transition-shadow;
+    }
+    .contact-btn {
+      @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-300 dark:border-gray-700
+             text-gray-700 dark:text-gray-300 text-sm font-medium
+             hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition;
+    }
+  </style>
+
+  <!-- ───────────────────────── SCRIPT ───────────────────────── -->
+  <script>
+    // Dark mode toggle
+    const html       = document.documentElement;
+    const toggleBtn  = document.getElementById('themeToggle');
+    const themeIcon  = document.getElementById('themeIcon');
+
+    const setTheme = (dark) => {
+      html.classList.toggle('dark', dark);
+      themeIcon.className = dark
+        ? 'fa-solid fa-sun text-yellow-400'
+        : 'fa-solid fa-moon text-gray-500 dark:text-gray-300';
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    };
+
+    // Initialize from localStorage or system preference
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(saved ? saved === 'dark' : prefersDark);
+
+    toggleBtn.addEventListener('click', () => setTheme(!html.classList.contains('dark')));
+
+    // Mobile menu
+    const menuBtn    = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Scroll fade-up animation
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.15 }
+    );
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
